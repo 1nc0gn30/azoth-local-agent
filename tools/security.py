@@ -1,4 +1,4 @@
-"""Shared security primitives for AZOTH Local Archon Agent (v3.1.0).
+"""Shared security primitives for AZOTH Local Archon Agent (v3.2.0).
 
 Provides:
 - Loopback Host & Origin validation (DNS rebinding & cross-origin CSRF defense)

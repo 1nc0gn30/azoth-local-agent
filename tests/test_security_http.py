@@ -1,4 +1,4 @@
-"""Comprehensive HTTP security, protocol, containment, SSRF, MCP & fallback test suite for AZOTH v3.1.0."""
+"""Comprehensive HTTP security, protocol, containment, SSRF, MCP & fallback test suite for AZOTH v3.2.0."""
 
 from __future__ import annotations
 
@@ -149,7 +149,7 @@ def test_body_limit_413(client):
 def test_security_headers_head_and_seo_routes(client):
     r_h = client.get("/health")
     assert r_h.status_code == 200
-    assert r_h.json()["version"] == "3.1.0"
+    assert r_h.json()["version"] == "3.2.0"
     assert r_h.headers.get("x-frame-options") == "SAMEORIGIN"
     assert r_h.headers.get("x-content-type-options") == "nosniff"
     assert r_h.headers.get("referrer-policy") == "strict-origin-when-cross-origin"

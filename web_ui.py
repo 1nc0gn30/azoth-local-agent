@@ -57,7 +57,7 @@ ROOT = Path(__file__).resolve().parent
 PUBLIC_DIR = ROOT / "public"
 MEMORY_PATH = ROOT / "MEMORY.md"
 ENV_PATH = ROOT / ".env"
-APP_VERSION = "3.1.0"
+APP_VERSION = "3.2.0"
 MAX_BODY_BYTES = 1_048_576  # 1 MiB
 
 PRIVILEGED_PREFIXES = (
@@ -447,9 +447,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AZOTH Local Archon Agent v3.1.0 — Sovereign Local Cockpit</title>
-  <meta name="description" content="AZOTH Local Archon Agent v3.1.0: hardened loopback autonomous ReAct agent cockpit (:8136), multi-engine router, sandboxed Playwright browser, DuckyScript studio, Python REPL, and MCP server.">
-  <meta property="og:title" content="AZOTH Local Archon Agent v3.1.0 — Sovereign Local Cockpit">
+  <title>AZOTH Local Archon Agent v3.2.0 — Sovereign Local Cockpit</title>
+  <meta name="description" content="AZOTH Local Archon Agent v3.2.0: hardened loopback autonomous ReAct agent cockpit (:8136), multi-engine router, sandboxed Playwright browser, DuckyScript studio, Python REPL, and MCP server.">
+  <meta property="og:title" content="AZOTH Local Archon Agent v3.2.0 — Sovereign Local Cockpit">
   <meta property="og:description" content="Local-first autonomous ReAct agent cockpit on 127.0.0.1:8136 with multi-engine routing, sandboxed browser automation, DuckyScript studio, and JSON-RPC 2.0 MCP server.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://zoth.nullai.tech/tools/azoth-local-agent">
@@ -457,7 +457,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@1nc0gn30">
   <meta name="twitter:creator" content="@1nc0gn30">
-  <meta name="twitter:title" content="AZOTH Local Archon Agent v3.1.0">
+  <meta name="twitter:title" content="AZOTH Local Archon Agent v3.2.0">
   <meta name="twitter:description" content="Hardened loopback Archon cockpit (:8136), multi-engine CLI router, Playwright sandbox, DuckyScript engine, and MCP server.">
   <meta name="twitter:image" content="https://azoth-local-agent.netlify.app/og-banner.jpg">
   <!-- __AZOTH_CSRF_INJECT__ -->
@@ -482,7 +482,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       {
         "@type": "WebApplication",
         "name": "AZOTH Local Archon Agent",
-        "softwareVersion": "3.1.0",
+        "softwareVersion": "3.2.0",
         "url": "https://zoth.nullai.tech/tools/azoth-local-agent",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Linux, macOS, Windows",
@@ -506,7 +506,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             "name": "Is AZOTH Local Archon Agent 100% free and open-access?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. AZOTH Local Archon Agent v3.1.0 is 100% free and open-access with zero paywalls. Optional support is available via Stripe Buy Us a Coffee and Solana tips (GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK)."
+              "text": "Yes. AZOTH Local Archon Agent v3.2.0 is 100% free and open-access with zero paywalls. Optional support is available via Stripe Buy Us a Coffee and Solana tips (GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK)."
             }
           },
           {
@@ -1090,7 +1090,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           <h1 class="font-bold text-base sm:text-lg text-gdark tracking-tight whitespace-nowrap m-0">AZOTH Local Archon Agent</h1>
           <span class="text-[10px] sm:text-[11px] font-semibold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-full border border-purple-200 flex items-center space-x-1 whitespace-nowrap shrink-0">
             <span class="w-1.5 h-1.5 rounded-full bg-purple-600 animate-pulse"></span>
-            <span>v3.1.0 • :8136</span>
+            <span>v3.2.0 • :8136</span>
           </span>
         </div>
         <p class="hidden sm:block text-[11px] text-gsub font-normal truncate">Hardened Loopback ReAct Agent • DeepSearch • Sandbox Browser • DuckyScript • Python REPL</p>
@@ -3875,7 +3875,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       const nodes = [
         {
           id: 'agent',
-          label: `AZOTH :8136 (${(hData && hData.version) || '3.1.0'})`,
+          label: `AZOTH :8136 (${(hData && hData.version) || '3.2.0'})`,
           x: 0, y: 0, r: 28, type: 'agent',
           status: daemonActive ? 'active' : 'idle',
         },

@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AZOTH Local Archon Agent v3.1.0 — Sovereign Local Workbench</title>
-  <meta name="description" content="AZOTH Local Archon Agent v3.1.0: hardened loopback autonomous ReAct agent (127.0.0.1:8136), DuckyScript linter, 35-tool schema explorer, multi-engine CLI router, and MCP stdio server.">
-  <meta property="og:title" content="AZOTH Local Archon Agent v3.1.0">
+  <link rel="icon" href="data:,">
+  <title>AZOTH Local Archon Agent v3.2.0 — Sovereign Local Workbench</title>
+  <meta name="description" content="AZOTH Local Archon Agent v3.2.0: hardened loopback autonomous ReAct agent (127.0.0.1:8136), DuckyScript linter, 35-tool schema explorer, multi-engine CLI router, and MCP stdio server.">
+  <meta property="og:title" content="AZOTH Local Archon Agent v3.2.0">
   <meta property="og:description" content="Local-first autonomous ReAct agent cockpit on 127.0.0.1:8136 with DuckyScript linter, 35-tool schema explorer, sandboxed browser automation, and JSON-RPC 2.0 MCP server.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://zoth.nullai.tech/tools/azoth-local-agent">
@@ -13,7 +14,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@1nc0gn30">
   <meta name="twitter:creator" content="@1nc0gn30">
-  <meta name="twitter:title" content="AZOTH Local Archon Agent v3.1.0">
+  <meta name="twitter:title" content="AZOTH Local Archon Agent v3.2.0">
   <meta name="twitter:description" content="Hardened loopback autonomous ReAct agent cockpit, DuckyScript validator, 35-tool schema explorer, and MCP server.">
   <meta name="twitter:image" content="https://azoth-local-agent.netlify.app/og-banner.jpg">
   <script>
@@ -32,7 +33,7 @@
       {
         "@type": ["WebApplication", "SoftwareApplication"],
         "name": "AZOTH Local Archon Agent",
-        "softwareVersion": "3.1.0",
+        "softwareVersion": "3.2.0",
         "url": "https://zoth.nullai.tech/tools/azoth-local-agent",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Linux, macOS, Windows, Web",
@@ -53,7 +54,7 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What does AZOTH Local Archon Agent v3.1.0 do?",
+            "name": "What does AZOTH Local Archon Agent v3.2.0 do?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "AZOTH Local Archon Agent runs a hardened loopback FastAPI cockpit on 127.0.0.1:8136, routes prompts across Ollama and local CLI agents (Hermes, AGY, Codex, Grok CLI, Claude, Gemini), executes DuckyScript automation and Python sandboxes, and exposes 36 tools over JSON-RPC 2.0 MCP stdio."
@@ -121,7 +122,7 @@
     <header>
       <div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-          <span class="pill">v3.1.0 • Swarm &amp; Core</span>
+          <span class="pill">v3.2.0 • Swarm &amp; Core</span>
           <span id="daemon-pill" class="pill">Probing 127.0.0.1:8136…</span>
         </div>
         <h1>AZOTH Local Archon Agent Workbench</h1>
@@ -130,6 +131,7 @@
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
         <button type="button" class="btn" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle Light and Dark Theme">Theme</button>
         <a class="btn btn-gold" href="http://127.0.0.1:8136" id="live-link">Open :8136 Cockpit ↗</a>
+        <button type="button" class="btn" id="share-link-btn" onclick="copyWorkbenchLink()" aria-label="Copy shareable workbench link">Share Link</button>
         <a class="btn" href="https://zoth.nullai.tech/tools/azoth-local-agent" target="_blank" rel="noopener noreferrer">Zoth Studio ↗</a>
       </div>
     </header>
@@ -275,6 +277,68 @@ SCREENSHOT verify_home.png</textarea>
       if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
     }
 
+    // --- Shareable Workbench Links (?tab=&engine=&mode=&q=, one-shot) ---
+    const WORKBENCH_TABS = ['ducky', 'planner', 'schemas'];
+    let __workbenchLinkConsumed = false;
+
+    function currentWorkbenchTab() {
+      for (const p of WORKBENCH_TABS) {
+        const el = document.getElementById('panel-' + p);
+        if (el && !el.classList.contains('hidden')) return p;
+      }
+      return 'ducky';
+    }
+
+    function selectOptionIfAllowed(selectId, raw) {
+      const el = document.getElementById(selectId);
+      if (!el || raw == null || raw === '') return false;
+      const ok = Array.from(el.options).some(o => o.value === raw);
+      if (ok) el.value = raw;
+      return ok;
+    }
+
+    function applyWorkbenchFromURL() {
+      if (__workbenchLinkConsumed) return;
+      __workbenchLinkConsumed = true;
+      let params;
+      try {
+        params = new URLSearchParams(window.location.search);
+      } catch (e) { return; }
+      const tab = params.get('tab');
+      if (tab && WORKBENCH_TABS.includes(tab)) switchPanel(tab);
+      selectOptionIfAllowed('plan-engine', params.get('engine'));
+      selectOptionIfAllowed('plan-mode', params.get('mode'));
+      const q = params.get('q');
+      if (q != null) {
+        const input = document.getElementById('plan-prompt');
+        if (input) input.value = q.slice(0, 500);
+      }
+    }
+
+    function copyWorkbenchLink() {
+      const q = new URLSearchParams();
+      q.set('tab', currentWorkbenchTab());
+      const eng = document.getElementById('plan-engine');
+      const mod = document.getElementById('plan-mode');
+      const prm = document.getElementById('plan-prompt');
+      if (eng) q.set('engine', eng.value);
+      if (mod) q.set('mode', mod.value);
+      if (prm && prm.value.trim()) q.set('q', prm.value.trim().slice(0, 500));
+      const url = window.location.origin + window.location.pathname + '?' + q.toString();
+      const pill = document.getElementById('daemon-pill');
+      const done = () => { if (pill) pill.textContent = 'Workbench link copied ✓'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        ta.remove();
+      }
+    }
+
     function lintDucky() {
       const lines = (document.getElementById('ducky-src').value || '').split(/\r?\n/);
       const vars = {};
@@ -312,7 +376,7 @@ SCREENSHOT verify_home.png</textarea>
 
       document.getElementById('ducky-out').textContent = JSON.stringify({
         ok: errors.length === 0,
-        version: '3.1.0',
+        version: '3.2.0',
         total_opcodes: steps,
         declared_vars: vars,
         errors,
@@ -335,7 +399,7 @@ SCREENSHOT verify_home.png</textarea>
 
       const escaped = prompt.replace(/"/g, '\\"');
       document.getElementById('plan-out').textContent = JSON.stringify({
-        planner: 'azoth-deterministic-client-v3.1.0',
+        planner: 'azoth-deterministic-client-v3.2.0',
         engine,
         mode,
         selected_tools: tools,
@@ -388,7 +452,7 @@ SCREENSHOT verify_home.png</textarea>
         if (res.ok) {
           const d = await res.json();
           pill.className = 'pill pill-ok';
-          pill.textContent = `● Live Daemon :8136 (v${d.version || '3.1.0'})`;
+          pill.textContent = `● Live Daemon :8136 (v${d.version || '3.2.0'})`;
           return;
         }
       } catch (e) {}
@@ -398,6 +462,7 @@ SCREENSHOT verify_home.png</textarea>
     syncThemeBtn();
     renderTools();
     lintDucky();
+    applyWorkbenchFromURL();
     probeLocalDaemon();
   </script>
 </body>

@@ -1,4 +1,4 @@
-# AZOTH Local Archon Agent (`azoth-local-agent` v3.1.0)
+# AZOTH Local Archon Agent (`azoth-local-agent` v3.2.0)
 
 Hardened local-first autonomous ReAct agent, loopback FastAPI web cockpit (`127.0.0.1:8136`), persistent Playwright browser sandbox, isolated Linux guest container bridge, DuckyScript automation studio, stateful Python REPL, and JSON-RPC 2.0 Model Context Protocol (MCP) stdio server.
 
@@ -10,6 +10,7 @@ Hardened local-first autonomous ReAct agent, loopback FastAPI web cockpit (`127.
    - Runs offline against local Ollama (`qwen2.5-coder`, `llama3.1`, `gemma4`) with deterministic offline Archon fallback, or routes tasks across local CLI/API engines (`hermes`, `agy`, `codex`, `grok_cli`, `xai`, `gemini`, `claude`, `openai`, `openrouter`).
 2. **Operating Modes (`prompts/modes.py`)**:
    - `regular` (direct technical synthesis), `fun` (informal register), `think` (chain-of-thought extraction + DeepSearch citations), and `coder` (sandbox code generation and verification).
+   - **Shareable Workbench Links**: the `Share Link` control copies a `?tab=&engine=&mode=&q=` URL that replays the exact workbench state on load (tab, engine, mode, directive — all allowlist-validated, one-shot apply).
 3. **Hardened Loopback Security Architecture (`web_ui.py`, `tools/security.py`)**:
    - Pure ASGI `LoopbackSecurityMiddleware` enforces a strict loopback `Host` allowlist (`127.0.0.1`, `localhost`, `[::1]`, rejecting DNS rebinding and unauthenticated tailnet `Host` headers with `403 JSON`).
    - Strict parsed loopback `Origin` allowlist (`allow_credentials=False`, `Vary: Origin`, rejecting untrusted and port-suffix spoofed origins with `403 JSON`).
@@ -41,7 +42,7 @@ python3 agent.py -q "Summarize files in sandbox/workspace" --mode regular --json
 ### ZothOS System CLI & Live TUI
 
 ```bash
-azoth --version                    # v3.1.0
+azoth --version                    # v3.2.0
 azoth status --json                # Engine & daemon status
 azoth modes --json                 # List operating modes
 azoth tools --json                 # List all 35 registered Archon tools
@@ -57,7 +58,7 @@ azoth-local-agent-tui --json       # Live :8136 /health + /api/engines + /api/mo
 
 | Endpoint | Method | Auth | Purpose |
 | :--- | :---: | :---: | :--- |
-| `/`, `/health`, `/api/health` | `GET`, `HEAD` | Loopback | Dual-theme cockpit UI & daemon health (`v3.1.0`) |
+| `/`, `/health`, `/api/health` | `GET`, `HEAD` | Loopback | Dual-theme cockpit UI & daemon health (`v3.2.0`) |
 | `/robots.txt`, `/sitemap.xml`, `/og-banner.jpg` | `GET` | Loopback | Crawler directives, sitemap, and `1200×630` JPEG brand banner |
 | `/api/engines`, `/api/modes`, `/api/ducky/presets`, `/api/workspace` | `GET` | Loopback | Sanitized engine, mode, preset, and relative workspace listings |
 | `/api/chat`, `/api/chat/stream` | `POST` | Loopback | ReAct chat & SSE streaming (accepts optional `engine` and `mode`) |
